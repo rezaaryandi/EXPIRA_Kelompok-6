@@ -4,6 +4,8 @@ const express = require('express');
 const { router: authRouter, ambilPengguna } = require('./routes/auth');
 const dashboardRouter = require('./routes/dashboard');
 const masterRouter = require('./routes/master');
+const produkRouter = require('./routes/produk');
+const batchRouter = require('./routes/batch');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -15,6 +17,8 @@ app.use(ambilPengguna);
 app.use('/api', authRouter);
 app.use('/api', dashboardRouter);
 app.use('/api', masterRouter);
+app.use('/api', produkRouter);
+app.use('/api', batchRouter);
 
 app.use((err, req, res, next) => {
     if (err && err.type === 'entity.parse.failed') {
