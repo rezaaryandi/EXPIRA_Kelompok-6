@@ -3,6 +3,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const express = require('express');
 const { router: authRouter, ambilPengguna } = require('./routes/auth');
 const dashboardRouter = require('./routes/dashboard');
+const masterRouter = require('./routes/master');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -13,18 +14,19 @@ app.use(ambilPengguna);
 
 app.use('/api', authRouter);
 app.use('/api', dashboardRouter);
+app.use('/api', masterRouter);
 
 app.use((err, req, res, next) => {
-  if (err && err.type === 'entity.parse.failed') {
-    return res.status(400).json({ error: 'Format body JSON tidak valid' });
-  }
-  return next(err);
+    if (err && err.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'Format body JSON tidak valid' });
+    }
+    return next(err);
 });
 
 app.use('/api', (req, res) => {
-  res.status(404).json({ error: 'Endpoint API tidak ditemukan' });
+    res.status(404).json({ error: 'Endpoint API tidak ditemukan' });
 });
 
 app.listen(PORT, () => {
-  console.log(`Server Expira berjalan di http://localhost:${PORT}`);
+    console.log(`Server Expira berjalan di http://localhost:${PORT}`);
 });
