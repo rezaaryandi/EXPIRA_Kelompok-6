@@ -1,0 +1,24 @@
+{
+    "name": "expira-fefo-inventory",
+    "version": "1.0.0",
+    "description": "Expira: Sistem Manajemen Inventaris & Pemantauan Kedaluwarsa Produk (FEFO) berbasis Express dan Oracle Database XE",
+    "main": "backend/server.js",
+    "scripts": {
+        "start": "node backend/server.js",
+        "dev": "node --watch backend/server.js",
+        "check-db": "node backend/cek-koneksi.js",
+        "setup-db": "node database/setup-db.js"
+    },
+    "keywords": [
+        "inventory",
+        "fefo",
+        "oracle",
+        "express"
+    ],
+    "license": "ISC",
+    "dependencies": {
+        "dotenv": "^17.4.2",
+        "express": "^5.2.1",
+        "oracledb": "^26.0.0"
+    }
+}
