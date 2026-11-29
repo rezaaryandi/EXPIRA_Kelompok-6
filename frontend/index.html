@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expira, manajemen inventaris FEFO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body data-mode="landing">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <div id="landingPage" class="landing-page"></div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+
+    <!-- Rel ikon utama di sisi paling kiri mengikuti referensi -->
+    <aside class="sidebar icon-rail" id="sidebar" aria-label="Navigasi utama">
+      <a href="#dashboard" class="rail-brand" data-nav="dashboard" title="Expira, dashboard inventaris">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7.5L12 3.5L20 7.5V16.5L12 20.5L4 16.5V7.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M4 7.5L12 11.5L20 7.5M12 11.5V20.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="sr-only">Expira</span>
+      </a>
+
+      <nav class="rail-nav" id="railNav" aria-label="Menu aplikasi">
+        <span class="rail-indicator" id="railIndicator" aria-hidden="true"></span>
+        <ul class="nav-list">
+          <li>
+            <a href="#dashboard" class="nav-link is-active" data-nav="dashboard" aria-current="page">
+              <span class="nav-icon-box">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                  <rect x="11.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                  <rect x="2.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                  <rect x="11.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+              </span>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#fefo" class="nav-link" data-nav="fefo">
+              <span class="nav-icon-box">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 5.5H16M4 10H12.5M4 14.5H9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <circle cx="15" cy="13.5" r="2.5" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <span class="nav-label">FEFO</span>
+            </a>
+          </li>
+          <li>
+            <a href="#transaksi" class="nav-link" data-nav="transaksi">
+              <span class="nav-icon-box">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3.5 7H15.5M12.5 4L15.5 7L12.5 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16.5 13H4.5M7.5 10L4.5 13L7.5 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="nav-label">Transaksi</span>
+            </a>
+          </li>
+          <li>
+            <a href="#produk" class="nav-link" data-nav="produk">
+              <span class="nav-icon-box">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3 6.5L10 3L17 6.5V13.5L10 17L3 13.5V6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M3 6.5L10 10L17 6.5M10 10V17" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="nav-label">Produk</span>
+            </a>
+          </li>
+          <li>
+            <a href="#master" class="nav-link" data-nav="master">
+              <span class="nav-icon-box">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="3" y="3.5" width="6" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.7"/>
+                  <rect x="11" y="3.5" width="6" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.7"/>
+                  <rect x="3" y="11" width="14" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+              </span>
+              <span class="nav-label">Master</span>
+            </a>
+          </li>
+          <li>
+            <a href="#peringatan" class="nav-link" data-nav="peringatan">
+              <span class="nav-icon-box">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3L17.5 16H2.5L10 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <line x1="10" y1="8" x2="10" y2="11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <circle cx="10" cy="14" r="0.9" fill="currentColor"/>
+                </svg>
+                <span class="nav-count" id="navNotifCount" hidden>0</span>
+              </span>
+              <span class="nav-label">Peringatan</span>
+            </a>
+          </li>
+          <li>
+            <a href="#laporan" class="nav-link" data-nav="laporan">
+              <span class="nav-icon-box">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 3H12L16 7V17H5V3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <line x1="7.5" y1="10" x2="13.5" y2="10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <line x1="7.5" y1="13.5" x2="13.5" y2="13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="nav-label">Laporan</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="db-status" id="dbStatus" title="Status koneksi Oracle XE">
+          <span class="status-dot status-dot-checking" id="dbStatusDot" aria-hidden="true"></span>
+          <span class="db-status-text" id="dbStatusText">Oracle XE</span>
+        </div>
+
+        <button type="button" class="rail-action-btn" id="sidebarAuthBtn" title="Masuk atau keluar akun">
+          <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M7 3H4C3.4 3 3 3.4 3 4V14C3 14.6 3.4 15 4 15H7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M11 6L14.5 9L11 12M6.5 9H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="rail-action-label" id="sidebarAuthLabel">Masuk</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Panel pintasan inventaris yang bisa diciutkan dengan tombol bundar di kiri atas -->
+    <aside class="sub-sidebar" id="subSidebar" aria-label="Pintasan inventaris">
+      <div class="sub-sidebar-top">
+        <button type="button" class="circle-toggle-btn" id="collapseSidebarBtn" aria-expanded="true" aria-label="Sembunyikan panel pintasan" title="Sembunyikan panel pintasan">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <line x1="3" y1="5" x2="15" y2="5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="3" y1="9" x2="15" y2="9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="3" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a href="#beranda" class="sub-brand-title" data-nav="beranda" title="Kembali ke halaman beranda">expira.</a>
+      </div>
+
+      <div class="sub-nav-group" role="navigation" aria-label="Filter cepat inventaris">
+        <button type="button" class="sub-nav-item is-active" data-quick="ringkasan">Ringkasan stok</button>
+        <button type="button" class="sub-nav-item" data-quick="mendekati">Mendekati</button>
+        <button type="button" class="sub-nav-item" data-quick="kedaluwarsa">Kedaluwarsa</button>
+        <button type="button" class="sub-nav-item" data-quick="menipis">Stok menipis</button>
+        <button type="button" class="sub-nav-item" data-quick="beranda">Halaman beranda</button>
+      </div>
+
+      <div class="sub-divider" aria-hidden="true"></div>
+
+      <div class="sub-action-group">
+        <button type="button" class="sub-create-btn" id="quickMasukBtn">
+          <span>Catat barang masuk</span>
+          <span class="sub-plus" aria-hidden="true">+</span>
+        </button>
+        <button type="button" class="sub-create-btn" id="quickKeluarBtn">
+          <span>Keluarkan FEFO</span>
+          <span class="sub-plus" aria-hidden="true">+</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="sidebar" aria-label="Buka menu navigasi">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <line x1="3" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="15" x2="17" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="circle-toggle-btn expand-sub-btn" id="expandSubBtn" aria-label="Tampilkan panel pintasan" title="Tampilkan panel pintasan">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <line x1="3" y1="5" x2="15" y2="5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <line x1="3" y1="9" x2="15" y2="9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <line x1="3" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <form class="global-search" id="globalSearchForm" role="search">
+            <svg class="global-search-icon" width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <label for="globalSearchInput" class="sr-only">Cari produk, SKU, atau kode batch</label>
+            <input
+              id="globalSearchInput"
+              type="search"
+              class="global-search-input"
+              placeholder="Cari produk, SKU, atau kode batch..."
+              autocomplete="off"
+            >
+          </form>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="theme-switch" id="themeToggleBtn" aria-pressed="false" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+            <span class="theme-switch-icon" id="themeSwitchIcon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+            </span>
+            <span class="theme-switch-label" id="themeLabel">Terang</span>
+          </button>
+
+          <button type="button" class="icon-btn notif-bell-btn" id="notifBellBtn" aria-label="Buka halaman peringatan kedaluwarsa" title="Peringatan kedaluwarsa">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 3C6.8 3 4.5 5.4 4.5 8.5V12L3 14.5H17L15.5 12V8.5C15.5 5.4 13.2 3 10 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8.2 15.5C8.5 16.5 9.2 17 10 17C10.8 17 11.5 16.5 11.8 15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span class="bell-badge" id="bellBadge" hidden>0</span>
+          </button>
+
+          <button type="button" class="profile-trigger" id="authTriggerBtn">
+            <span class="profile-avatar" id="profileAvatar" aria-hidden="true">EX</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="profileName">Tamu operasional</span>
+              <span class="profile-role" id="profileRole">Klik untuk masuk akun</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <div id="viewRoot"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Tutup jendela">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/landing.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
