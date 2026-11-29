@@ -7,10 +7,10 @@ WHEN NOT MATCHED THEN INSERT (kunci, nilai) VALUES (s.kunci, s.nilai);
 
 -- Pengguna awal (password demo: pemilik123 dan pegawai123, di-hash SHA-256)
 INSERT INTO USERS (username, nama_lengkap, password_hash, role, status_aktif)
-VALUES ('pemilik', 'Rizal Pratama', LOWER(RAWTOHEX(STANDARD_HASH('pemilik123', 'SHA256'))), 'pemilik', 1);
+VALUES ('pemilik', 'Muhammad Reza Aryandi', LOWER(RAWTOHEX(STANDARD_HASH('pemilik123', 'SHA256'))), 'pemilik', 1);
 
 INSERT INTO USERS (username, nama_lengkap, password_hash, role, status_aktif)
-VALUES ('pegawai', 'Nadia Safitri', LOWER(RAWTOHEX(STANDARD_HASH('pegawai123', 'SHA256'))), 'pegawai', 1);
+VALUES ('pegawai', 'Rafid Khaulika', LOWER(RAWTOHEX(STANDARD_HASH('pegawai123', 'SHA256'))), 'pegawai', 1);
 
 -- Kategori produk
 INSERT INTO KATEGORI (nama_kategori, deskripsi) VALUES ('Susu & Olahan Dingin', 'Susu UHT, yoghurt, keju, dan produk berpendingin');
